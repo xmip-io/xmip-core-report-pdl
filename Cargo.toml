@@ -19,5 +19,9 @@ report = { workspace = true }
 # (`report_safeguard`), each cited here.
 report-safeguard = { workspace = true }
 
+[dev-dependencies]
+# The installation every test composes (`report::fixture`).
+report = { workspace = true, features = ["test-support"] }
+
 [lints]
 workspace = true

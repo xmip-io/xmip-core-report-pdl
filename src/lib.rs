@@ -21,6 +21,7 @@ use report::regulation::{Regulation, Requirement};
 use report_safeguard::SecondFactor;
 
 /// PDL.
+#[derive(Clone, Copy, Debug)]
 pub struct Pdl;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[
@@ -72,7 +73,7 @@ impl Requirement for AccessByNeed {
         "4 kap. 2 § PDL"
     }
 
-    fn probe(&self, installation: &dyn Installation) -> Finding {
+    fn probe<'a>(&'a self, installation: &'a dyn Installation) -> Finding<'a> {
         Finding::gap(
             "Each caller holding a role on this node is named in [operate], and a role is \
              granted for the node as a whole, never by Stream or by patient.",
@@ -103,7 +104,7 @@ impl Requirement for AccessLogged {
         "4 kap. 3 § PDL; 4 kap. 9 och 9 a §§ HSLF-FS 2016:40"
     }
 
-    fn probe(&self, installation: &dyn Installation) -> Finding {
+    fn probe<'a>(&'a self, installation: &'a dyn Installation) -> Finding<'a> {
         Finding::gap(
             "Every Xmip program audits what it does, a command with the user who gave it, each \
              record chained to the one before it (ADR-0062, ADR-0070), so a reading through \
@@ -129,7 +130,7 @@ impl Requirement for AccessChecked {
         "4 kap. 3 § PDL; 4 kap. 9 b § HSLF-FS 2016:40"
     }
 
-    fn probe(&self, installation: &dyn Installation) -> Finding {
+    fn probe<'a>(&'a self, installation: &'a dyn Installation) -> Finding<'a> {
         Finding::gap(
             format!(
                 "Every surface reads the audit and verifies its chain (ADR-0070), as the checks \
