@@ -1,49 +1,35 @@
-# Xmip repository template — Rust
+# xmip-core-report-pdl
 
-This repository is the starter snapshot for a Rust Xmip module repository. It is
-not a Xmip runtime capability.
+PDL, as the Regulation Quest probes it (ADR-0072, amendment 2026-12-08).
+Patientdatalagen (SFS 2008:355), Sweden's Patient Data Act, with
+Socialstyrelsen's HSLF-FS 2016:40 where PDL points to it: access granted by
+need, logged and checked, a patient told who accessed their data, the wire
+and a second factor, `xmip-core-report-safeguard`'s probe. The care provider
+carries every duty; each requirement is named in English and cited in the
+Swedish form. Moved here whole from `xmip-core-report` on 2026-12-09, its
+tests with it.
 
-For a .NET 11 surface — the PowerShell module, the desktop graphical user
-interface (GUI) in .NET Multi-platform App UI (MAUI) or the Blazor web GUI
-— use
-[xmip-template-dotnet](https://github.com/xmip-io/xmip-template-dotnet)
-instead. Architecture decision record ADR-0014: those surfaces are .NET 11
-over the C application binary interface (ABI); the command line is Rust, on
-the runtime's traits (amendments 2026-10-12 and 2026-11-17).
+| Item | What it is |
+| --- | --- |
+| `Pdl` | The `report::Regulation`, offered on every surface as `PDL`, its requirements in order |
+| `AccessByNeed` | Access granted by need: a gap, a role granted for a node as a whole |
+| `AccessLogged` | Access logged: a gap behind `[audit] storage`, no record naming the patient (open problem 452) |
+| `AccessChecked` | Access checked systematically and repeatedly: the care provider's, over an audit a node reads no retention window for |
+| `tests.rs` | Every state of every probe, and every word the regulation says held to ADR-0072 clause 8 (`report::fixture::held_to_its_words`) |
 
-A repository generated from this template has independent history. Later
-template changes do not rewrite generated repositories, but for one file:
-`.github/workflows/verify.yml`, which `Sync-XmipEstate -Workflow` writes from
-here into every module, and `test/Workflow.Test.ps1` in the estate holds the
-same.
+Each requirement, its citation and what its probe finds is tabled once, in
+ADR-0072's amendment of 2026-12-08; the text read, and when, is in
+`src/lib.rs`. A finding is evidence, a gap or not applicable, never a
+verdict: whether an installation meets the regulation is its owner's legal
+judgment.
 
-## Before implementation
+`xmip-core-operate` composes it among the regulations every surface offers,
+the Regulation Report's choices (`reports::regulations()`); nothing else
+names it.
 
-Follow [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md), and item 3 first. The new
-repository must be classified and declared in the authoritative Xmip
-architecture manifest before its responsibility or dependencies are treated as
-accepted architecture.
-
-## Building
-
-A module builds only inside the Xmip estate. Mounted there, it is a member of
-the estate's one Cargo workspace and takes its version, edition, license,
-publish setting and lints from the estate's root `Cargo.toml`, and its
-toolchain from the root's `rust-toolchain.toml` (ADR-0016, amendment
-2026-11-27); it writes its own only where it differs.
-
-## Shared governance
-
-Repository-specific licensing remains explicit in [LICENSE](LICENSE).
-Contribution, security, support, issue and pull-request defaults are inherited
-from [xmip-io/.github](https://github.com/xmip-io/.github) when they are
-not overridden locally.
+`architecture.toml` carries the maturity.
 
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
-`xmip-io/.github@v1`. It does not run on pushes, pull requests or a
-schedule.
-
-The ordered stages are formatting, semantic analysis, linting, compilation and
-linking, and test execution. Packaging and publishing are not configured.
+`xmip-io/.github@v1`.
